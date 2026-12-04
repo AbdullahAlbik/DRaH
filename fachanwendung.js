@@ -1,0 +1,15 @@
+const $=id=>document.getElementById(id);
+let report='';
+$('assessment').addEventListener('submit',e=>{e.preventDefault();
+let score=['ambiguity','impact','doubt'].reduce((a,k)=>a+Number($(k).value),0);
+let level=score<=1?'Geringer Differenzierungsbedarf':score<=3?'Vertiefte Prüfung empfohlen':'Erhöhter Differenzierungsbedarf';
+report='DRaH – Methodischer Bewertungsvermerk\n'+new Date().toLocaleDateString('de-DE')+'\nSachverhalt: '+($('case').value||'Nicht angegeben')+'\nBewertung: '+level+'\nPunktwert: '+score+' von 6\nDie Bewertung ist eine unverbindliche Orientierung und kein amtlicher Bescheid.';
+$('result').textContent=report;
+$('result').hidden=false;
+$('download').hidden=false});
+$('download').addEventListener('click',()=>{let url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
+let a=document.createElement('a');
+a.href=url;
+a.download='DRaH-Bewertungsvermerk.txt';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000)});
